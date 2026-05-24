@@ -1,3 +1,12 @@
+---
+type: folder-readme-item
+folder: burner-apps
+status: active
+last-updated: 2026-05-13
+maintainer: Steven Jones
+purpose: Intentionally throwaway bespoke software — built for a purpose, used, deleted by design. A tPP product exploring the AI cost control angle of disposable software.
+---
+
 # Burner Apps
 **A product of theProductPath**
 *Added to tPP portfolio: 2026-03-23*
@@ -186,6 +195,20 @@ The product is the methodology and the execution capability. The generator is a 
 The framework is production-tested across multiple real client engagements. The generator, report processor, and three-role workflow have been validated across data review, candidate evaluation, and other enterprise use cases.
 
 **Burner Apps is ready to sell.**
+
+---
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+SPDX-License-Identifier: Apache-2.0
+
+---
+
+## Trademarks
+
+The project names, logos, and associated brand assets are trademarks of their respective owners. Use of the code, documentation, templates, and examples is governed by the Apache-2.0 license; use of names and brand assets may require separate permission.
 
 ---
 
