@@ -142,7 +142,7 @@ Every Burner App ships with:
 
 ## The tPP Offering
 
-Burner Apps is delivered in two ways. Public-facing site and marketing assets live in the companion repo: <a href="https://github.com/theProductPath/burner-apps-site" target="_blank" rel="noopener noreferrer">burner-apps-site</a>.
+The public-facing marketing site lives on this repo's `gh-pages` branch, served at <a href="https://burner-apps.theproductpath.com/" target="_blank" rel="noopener noreferrer">burner-apps.theproductpath.com</a>.
 
 Burner Apps is delivered in two ways:
 
