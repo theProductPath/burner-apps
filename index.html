@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Burner Apps — theProductPath</title>
   <meta name="description" content="Bespoke, disposable tools for the problems your real software was never built to solve.">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +123,19 @@
       transition: color 150ms ease;
     }
     .nav-link:hover { color: var(--color-text); }
+    /* ─── STANDARD HEADER ────────────────────────────────── */
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; }
+    .brand-mark { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+    .brand-mark:hover { text-decoration: none; opacity: 0.85; }
+    .brand-mark svg { display: block; flex: none; }
+    .brand-name { font-weight: 700; font-size: 19px; letter-spacing: -0.01em; color: var(--color-text); }
+    .brand-name .accent { color: var(--color-primary); }
+    .brand-div { width: 1px; height: 20px; background: var(--color-border); flex: none; }
+    .brand-wordmark { font-weight: 700; font-size: 9px; letter-spacing: 0.1em; color: var(--color-text); white-space: nowrap; }
+    .brand-wordmark .accent { color: var(--color-primary); }
+    .header-ctas { display: flex; align-items: center; gap: 10px; }
+    .header-ctas .btn { padding: 8px 16px; font-size: 13px; }
 
     /* ─── BUTTONS ────────────────────────────────────────── */
     .btn {
@@ -462,44 +475,55 @@
 
     /* ─── FOOTER ─────────────────────────────────────────── */
     footer {
+      background: #12161d;
       border-top: 1px solid var(--color-border);
-      padding: 32px 0;
+      padding: 30px 0;
     }
     .footer-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 18px;
       flex-wrap: wrap;
     }
-    .footer-brand {
-      font-size: 13px;
-      color: var(--color-text-muted);
-    }
-    .footer-brand a { color: var(--color-text-muted); }
-    .footer-brand a:hover { color: var(--color-text); }
-    .footer-demo {
-      font-size: 13px;
-      color: var(--color-text-muted);
-      border-bottom: 1px solid var(--color-border-strong);
-      padding-bottom: 1px;
-    }
-    .footer-demo:hover {
-      color: var(--color-text);
-      border-bottom-color: var(--color-primary-text);
-    }
+    .footer-brand { font-size: 14px; font-weight: 600; color: var(--color-text); }
+    .footer-brand .footer-tpp { color: var(--color-text-muted); font-weight: 400; }
+    .footer-copy { font-size: 12px; color: var(--color-text-muted); margin-top: 5px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+    .footer-links a { color: var(--color-text-muted); }
+    .footer-links a:hover { color: var(--color-text); text-decoration: none; }
+    .footer-links .current { color: var(--color-text); font-weight: 600; }
   </style>
 </head>
 <body>
 
   <!-- ═══ NAV ════════════════════════════════════════════ -->
   <nav>
-    <div class="nav-inner">
-      <div class="nav-brand">
-        <span class="nav-wordmark"><img src="favicon.png" alt="Burner Apps">Burner<span>Apps</span></span>
-        <span class="nav-by">by <a href="https://www.theproductpath.com" target="_blank">theProductPath</a></span>
+    <div class="container--wide header-inner">
+      <div class="brand-lockup">
+        <a class="brand-mark" href="/" aria-label="Burner Apps — home">
+          <svg viewBox="0 0 256 256" width="30" height="30" aria-hidden="true">
+            <rect x="6" y="6" width="244" height="244" rx="50" fill="#ffffff" stroke="#e5e2dd" stroke-width="2"/>
+            <rect x="58" y="66" width="118" height="96" rx="12" fill="none" stroke="#c75c2a" stroke-width="9"/>
+            <circle cx="76" cy="79" r="4.5" fill="#c75c2a"/><circle cx="92" cy="79" r="4.5" fill="#c75c2a"/><circle cx="108" cy="79" r="4.5" fill="#c75c2a"/>
+            <line x1="58" y1="92" x2="176" y2="92" stroke="#c75c2a" stroke-width="7"/>
+            <rect x="74" y="108" width="66" height="7" rx="3.5" fill="#c75c2a"/>
+            <rect x="74" y="126" width="46" height="7" rx="3.5" fill="#c75c2a"/>
+            <rect x="74" y="144" width="58" height="7" rx="3.5" fill="#c75c2a"/>
+            <circle cx="184" cy="168" r="32" fill="#ffffff"/>
+            <circle cx="184" cy="168" r="26" fill="#ffffff" stroke="#c75c2a" stroke-width="8"/>
+            <line x1="184" y1="168" x2="184" y2="151" stroke="#c75c2a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="184" y1="168" x2="197" y2="168" stroke="#c75c2a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">Burner<span class="accent">Apps</span></span>
+        </a>
+        <span class="brand-div" aria-hidden="true"></span>
+        <span class="brand-wordmark"><span>THE</span><span class="accent">PRODUCT</span><span>PATH</span></span>
       </div>
-      <a class="nav-link" href="https://github.com/theproductpath/burner-apps" target="_blank">GitHub →</a>
+      <div class="header-ctas">
+        <a class="btn btn-primary" href="https://www.theproductpath.com/contact" target="_blank" rel="noopener">Schedule a call</a>
+        <a class="btn btn-ghost" href="https://github.com/theProductPath/burner-apps" target="_blank" rel="noopener">Download from GitHub</a>
+      </div>
     </div>
   </nav>
 
@@ -704,12 +728,17 @@
   <!-- ═══ FOOTER ═══════════════════════════════════════════ -->
   <footer>
     <div class="container--wide footer-inner">
-      <div class="footer-brand">
-        Burner Apps — <a href="https://www.theproductpath.com" target="_blank">theProductPath</a>
+      <div class="footer-left">
+        <div class="footer-brand">Burner Apps <span class="footer-tpp">· theProductPath</span></div>
+        <div class="footer-copy">© 2026 theProductPath. All rights reserved.</div>
       </div>
-      <a class="footer-demo" href="examples/healthcare/healthcare_review.html" target="_blank">
-        View healthcare demo →
-      </a>
+      <nav class="footer-links" aria-label="theProductPath products">
+        <a href="https://airs.theproductpath.com/" target="_blank" rel="noopener">AIRS</a>
+        <a href="https://acos.theproductpath.com/" target="_blank" rel="noopener">ACOS</a>
+        <a href="https://talent-cycle.theproductpath.com/" target="_blank" rel="noopener">Talent Cycle</a>
+        <span class="current" aria-current="page">Burner Apps</span>
+        <a href="https://agentcomms.theproductpath.com/" target="_blank" rel="noopener">AgentComms</a>
+      </nav>
     </div>
   </footer>
 
