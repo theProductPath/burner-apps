@@ -493,6 +493,43 @@
     .footer-links a { color: var(--color-text-muted); }
     .footer-links a:hover { color: var(--color-text); text-decoration: none; }
     .footer-links .current { color: var(--color-text); font-weight: 600; }
+
+    /* ─── LIGHT SECTION (dark + light rhythm) ────────────── */
+    .section--light {
+      background: #f0ede8;
+      padding: 64px 0;
+      border-top: 1px solid #e5e2dd;
+      border-bottom: 1px solid #e5e2dd;
+    }
+    .section--light > hr.section-divider { display: none; }
+    .section--light .section-label { color: #b4541f; }
+    .section--light .section-heading { color: #1f2937; }
+    .section--light .section-body { color: #374151; }
+    .section--light .section-body strong { color: #1f2937; }
+    /* what-ships list on light */
+    .section--light .ships-list li { color: #374151; }
+    .section--light .ships-list strong { color: #1f2937; }
+    .section--light .ships-list li::before { color: #c75c2a; }
+    /* fit cards on light */
+    .section--light .fit-card {
+      background: #ffffff;
+      border-color: #e5e2dd;
+      box-shadow: 0 1px 3px rgba(31,41,55,0.06);
+    }
+    .section--light .fit-card.is-fit .fit-heading { color: #15803d; }
+    .section--light .fit-card.not-fit .fit-heading { color: #6b7280; }
+    .section--light .fit-list li { color: #374151; }
+    .section--light .fit-card.is-fit .marker { color: #16a34a; }
+    .section--light .fit-card.not-fit .marker { color: #9ca3af; }
+    /* engage cards on light */
+    .section--light .engage-card { background: #ffffff; border-color: #e5e2dd; }
+    .section--light .engage-card .card-title { color: #1f2937; }
+    .section--light .engage-card .card-body { color: #374151; }
+    /* problem quote on light */
+    .section--light .problem-quote { background: #ffffff; color: #1f2937; }
+    /* not-what list on light */
+    .section--light .not-what-list li { color: #374151; }
+    .section--light .not-what-list strong { color: #1f2937; }
   </style>
 </head>
 <body>
@@ -567,7 +604,7 @@
   </section>
 
   <!-- ═══ THE PROBLEM IN DETAIL ═══════════════════════════ -->
-  <section>
+  <section class="section--light">
     <hr class="section-divider">
     <div class="container" >
       <div class="two-col">
@@ -668,7 +705,7 @@
   </section>
 
   <!-- ═══ WHEN TO REACH FOR ONE ════════════════════════════ -->
-  <section>
+  <section class="section--light">
     <hr class="section-divider">
     <div class="container" >
       <div class="section-label" style="margin-bottom: 16px;">Fit</div>
