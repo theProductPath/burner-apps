@@ -14,7 +14,13 @@ import random
 from pathlib import Path
 from datetime import datetime, timedelta
 
-from generator_base import (
+# The engine lives in template/, not here — this example imports it rather than
+# carrying a second copy, so there is only ever one generator_base.py to maintain.
+# A real engagement folder built per CREATOR-GUIDE.md copies the engine in
+# alongside the generator instead, and needs no path shim.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "template"))
+
+from generator_base import (  # noqa: E402
     generate_mission_app,
     read_excel_data,
     SAMPLE_POOLS,

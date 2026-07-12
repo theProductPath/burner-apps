@@ -25,10 +25,13 @@ Each Burner App engagement gets its own folder. Keep it separate from the templa
 mkdir burner-{client}-{purpose}
 cd burner-{client}-{purpose}
 
-# Copy the generator and report processor from the template
+# Copy the engine, the generator, and the report processor from the template
+cp ../template/generator_base.py .
 cp ../template/generator.py .
 cp ../template/process_report.py .
 ```
+
+`generator_base.py` is the engine — `generator.py` imports from it and will not run without it. Copy all three.
 
 ### Step 2: Understand Your Dataset
 

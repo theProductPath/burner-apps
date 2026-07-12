@@ -1,53 +1,52 @@
 #!/bin/bash
-# Healthcare Mission App Demo Runner
-# Opens files in sequence for live demo
+# Healthcare Burner App — demo runner
+#
+# Regenerates the app from the Excel data, then opens the pieces in demo order.
+# Fails loudly if something is missing. Do not add `2>/dev/null` to the `open`
+# calls: this is the script that runs in front of a client, and a demo that
+# prints success while opening nothing is worse than one that stops.
+
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR"
 
-echo "🏥 Healthcare Mission App Demo"
-echo "=============================="
-echo ""
+open_file() {
+  local f="$1"
+  if [[ ! -f "$f" ]]; then
+    echo "   MISSING: $f" >&2
+    return 1
+  fi
+  if command -v open >/dev/null 2>&1; then
+    open "$f"
+  elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$f"
+  else
+    echo "   No opener found. Open manually: $SCRIPT_DIR/$f" >&2
+    return 1
+  fi
+  echo "   Opened $f"
+}
 
-# Step 1: Open the demo script
-echo "📋 Step 1: Opening demo script..."
-open "$SCRIPT_DIR/DEMO_SCRIPT.md" 2>/dev/null || xdg-open "$SCRIPT_DIR/DEMO_SCRIPT.md" 2>/dev/null
-echo "   Opened DEMO_SCRIPT.md"
-echo ""
+echo "Healthcare Burner App — demo"
+echo "============================"
+echo
 
-# Step 2: Open the dataset
-echo "📊 Step 2: Opening sample dataset..."
-open "$SCRIPT_DIR/Healthcare_Sample_Data.xlsx" 2>/dev/null || xdg-open "$SCRIPT_DIR/Healthcare_Sample_Data.xlsx" 2>/dev/null
-echo "   Opened Healthcare_Sample_Data.xlsx"
-echo ""
+echo "Step 0: Regenerating the app from the source data..."
+python3 generator.py Healthcare_Sample_Data.xlsx healthcare_review.html
+echo "   Built healthcare_review.html"
+echo
 
-# Step 3: Open the review app
-echo "🌐 Step 3: Opening the burner app..."
-open "$SCRIPT_DIR/healthcare_review.html" 2>/dev/null || xdg-open "$SCRIPT_DIR/healthcare_review.html" 2>/dev/null
-echo "   Opened healthcare_review.html in browser"
-echo ""
+echo "Step 1: Opening the demo script..."
+open_file DEMO_SCRIPT.md
+echo
 
-# Step 4: Wait for confirmation
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo ""
-read -p "📄 Press Enter to open the sample flagged report... "
-echo ""
+echo "Step 2: Opening the source dataset..."
+open_file Healthcare_Sample_Data.xlsx
+echo
 
-# Open the flagged sample
-echo "📄 Step 4: Opening sample flagged report (stakeholder view)..."
-open "$SCRIPT_DIR/healthcare_flagged_sample.md" 2>/dev/null || xdg-open "$SCRIPT_DIR/healthcare_flagged_sample.md" 2>/dev/null
-echo "   Opened healthcare_flagged_sample.md"
-echo ""
+echo "Step 3: Opening the burner app..."
+open_file healthcare_review.html
+echo
 
-# Step 5: Wait for confirmation
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo ""
-read -p "📊 Press Enter to open the creator report (session analytics)... "
-echo ""
-
-# Open the creator report
-echo "📊 Step 5: Opening creator report..."
-open "$SCRIPT_DIR/healthcare_creator_report_sample.md" 2>/dev/null || xdg-open "$SCRIPT_DIR/healthcare_creator_report_sample.md" 2>/dev/null
-echo "   Opened healthcare_creator_report_sample.md"
-echo ""
-
-echo "✅ Demo complete. See DEMO_SCRIPT.md for talking points."
+echo "Demo ready. See DEMO_SCRIPT.md for talking points."
